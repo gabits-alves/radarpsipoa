@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://radarpsipoa.com.br/">
 <title>Radar Psi POA</title>
-<meta name="claude:search" content="Lista semanal de cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no Rio Grande do Sul, abertos a estudantes. A pessoa filtra por tipo, abordagem e formato, busca por tema ou instituição e vê em cada item o dia da semana, o preço e o prazo de inscrição. Parece uma agenda de semestre com marca-texto nos prazos.">
+<meta name="claude:search" content="Lista semanal de cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no Rio Grande do Sul, abertos a estudantes. A pessoa filtra por tipo, abordagem e formato, busca por tema ou instituição e vê em cada item o dia da semana, o preço e o prazo de inscrição, com um link para mandar o item no WhatsApp. Parece uma agenda de semestre com marca-texto nos prazos.">
 <meta name="description" content="Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana e conferido na fonte.">
 <meta property="og:title" content="Radar Psi POA">
 <meta property="og:description" content="Extensões, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana.">
@@ -100,12 +100,23 @@ dt{color:var(--mute)}
 dd{margin:0;overflow-wrap:anywhere}
 mark{background:var(--mark);color:var(--markink);padding:1px 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:12px;font-size:14px}
-.st{display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.st{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);margin-left:8px;white-space:nowrap}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .st.nao_confirmado::before,.st.pendente::before{background:var(--warn)}
 .st.link_quebrado::before{background:var(--bad)}
 .st.instagram::before{background:var(--pen)}
-.nota{color:var(--mute);flex-basis:100%}
+.nota{color:var(--mute);margin:8px 0 0;font-size:14px}
+.sum{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.sum+.sum{color:var(--ink2)}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--pen);list-style:none;display:inline-flex;align-items:center;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s var(--ease)}
+details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+details dl{margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:14px}
+.acts a{display:inline-flex;align-items:center;min-height:32px}
+article:target h4{background:var(--mark);color:var(--markink);box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline}
 .empty{padding:32px 0;color:var(--ink2);font-size:16px}
 
 /* rodapé */
@@ -164,6 +175,7 @@ footer{font-size:14px;color:var(--mute)}
       <button type="button" id="f-mais" aria-expanded="false" aria-controls="f-panel">Filtros</button>
     </div>
     <div class="panel" id="f-panel" hidden>
+      <div class="grp-f" id="f-quando" role="group" aria-label="Quando"><span>Quando</span></div>
       <div class="grp-f" id="f-abord"><span>Abordagem</span></div>
       <div class="grp-f" id="f-formato"><span>Formato</span></div>
       <label class="check"><input type="checkbox" id="f-grad"> Só os que aceitam graduação</label>
@@ -213,7 +225,9 @@ footer{font-size:14px;color:var(--mute)}
   function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
 
   let DATA=null;
-  const state={tipo:"todos",abord:new Set(),formato:new Set(),grad:false,q:"",open:false};
+  const state={tipo:"todos",quando:"todos",abord:new Set(),formato:new Set(),grad:false,q:"",open:false};
+  const QUANDO=[["todos","Qualquer data",null],["semana","Próximos 7 dias",7],["mes","Este mês",31],["tri","Próximos 3 meses",92]];
+  const SITE="https://radarpsipoa.com.br/";
   try{const s=JSON.parse(localStorage.getItem("radar-filtros")||"null");if(s){state.tipo=s.tipo||"todos";state.abord=new Set(s.abord||[]);state.formato=new Set(s.formato||[]);state.grad=!!s.grad}}catch(e){}
   const save=()=>{try{localStorage.setItem("radar-filtros",JSON.stringify({tipo:state.tipo,abord:[...state.abord],formato:[...state.formato],grad:state.grad}))}catch(e){}};
 
@@ -223,6 +237,12 @@ footer{font-size:14px;color:var(--mute)}
   const grupo=it=>it.formato==="EaD"?"ead":(it.inicio&&it.inicio>=HOJE?"breve":"andamento");
   function passa(it){
     if(state.tipo!=="todos"&&it.tipo!==state.tipo)return false;
+    const q=QUANDO.find(x=>x[0]===state.quando);
+    if(q&&q[2]&&it.inicio&&it.inicio>HOJE){
+      const lim=new Date(T0);
+      if(q[0]==="mes")lim.setMonth(lim.getMonth()+1,0);else lim.setDate(lim.getDate()+q[2]-1);
+      if(parse(it.inicio)>lim)return false;
+    }
     if(state.abord.size&&!state.abord.has(it.abordagem))return false;
     if(state.formato.size){const b=fmtBucket(it.formato);if(b.length&&!b.some(x=>state.formato.has(x)))return false}
     if(state.grad&&!aceitaGrad(it.graduacao))return false;
@@ -285,14 +305,34 @@ footer{font-size:14px;color:var(--mute)}
     else b.append(el("span",{class:"x"},"em curso"));
     return b;
   }
+  const vazio=v=>!v||/^não informado/i.test(v)||/^no seu ritmo$/i.test(v);
+  const temPrazo=v=>!!v&&comPrazo(v).querySelector?.("mark")!=null;
+  function zap(it){
+    const linhas=[it.titulo+" ("+it.instituicao+")"];
+    if(!vazio(it.datas))linhas.push(it.datas+(vazio(it.horario)?"":", "+it.horario));
+    if(!vazio(it.custo))linhas.push(it.custo);
+    linhas.push(SITE+"#"+it.id);
+    return "https://wa.me/?text="+encodeURIComponent(linhas.join("\n"));
+  }
   function item(it){
-    const dl=el("dl");
-    const add=(k,v,prazo)=>{if(v)dl.append(el("dt",null,k),el("dd",null,prazo?comPrazo(v):v))};
-    add("Tema",it.tema);add("Quando",it.datas);add("Horário",it.horario);add("Local",it.local);add("Graduação",it.graduacao);add("Custo",it.custo,true);add("Inscrição",it.inscricao,true);
+    const quando=[vazio(it.datas)?null:it.datas,vazio(it.horario)?null:it.horario].filter(Boolean).join(". ");
+    const inscPrazo=temPrazo(it.inscricao);
     const meta=[TIPO[it.tipo]||"Extensão",it.abordagem,it.formato].filter(Boolean).join(", ");
     const on=dias(it);
-    const foot=el("div",{class:"foot"},it.link?el("a",{href:it.link,target:"_blank",rel:"noopener"},it.origem==="instagram"?"Ver o post":"Página da instituição"):null,selo(it),it.nota?el("span",{class:"nota"},it.nota):null);
-    return el("article",null,data(it),el("div",null,el("p",{class:"inst"},it.instituicao),el("h4",null,it.titulo),el("p",{class:"meta"},meta),on?faixa(on):null,dl,foot));
+    const dl=el("dl");
+    const add=(k,v,prazo)=>{if(v)dl.append(el("dt",null,k),el("dd",null,prazo?comPrazo(v):v))};
+    add("Tema",it.tema);add("Local",it.local);add("Graduação",it.graduacao);if(!inscPrazo)add("Inscrição",it.inscricao,true);
+    const det=el("details",null,el("summary",null,"Ver detalhes"),dl,it.nota?el("p",{class:"nota"},it.nota):null);
+    const acts=el("div",{class:"acts"},
+      it.link?el("a",{href:it.link,target:"_blank",rel:"noopener"},it.origem==="instagram"?"Ver o post":"Página da instituição"):null,
+      el("a",{href:zap(it),target:"_blank",rel:"noopener"},"Mandar no WhatsApp"));
+    return el("article",{id:it.id},data(it),el("div",null,
+      el("p",{class:"inst"},it.instituicao),el("h4",null,it.titulo),el("p",{class:"meta"},meta," ",selo(it)),
+      on?faixa(on):null,
+      quando?el("p",{class:"sum"},quando):null,
+      vazio(it.custo)?null:el("p",{class:"sum"},comPrazo(it.custo)),
+      inscPrazo?el("p",{class:"sum"},"Inscrição: ",comPrazo(it.inscricao)):null,
+      det,acts));
   }
 
   const GRUPOS=[
@@ -325,12 +365,18 @@ footer{font-size:14px;color:var(--mute)}
     }
   }
   function marca(){
-    const n=state.abord.size+state.formato.size+(state.grad?1:0);
+    const n=state.abord.size+state.formato.size+(state.grad?1:0)+(state.quando!=="todos"?1:0);
     document.getElementById("f-mais").textContent=n?"Filtros ("+n+")":"Filtros";
   }
   function setup(){
     const abords=[...new Set(DATA.itens.map(i=>i.abordagem))].sort((a,b)=>a==="Outras abordagens"?1:b==="Outras abordagens"?-1:a.localeCompare(b));
     [...state.abord].forEach(a=>{if(!abords.includes(a))state.abord.delete(a)});
+    const qb=document.getElementById("f-quando");
+    for(const [v,t] of QUANDO){
+      const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.quando===v)},t);
+      b.addEventListener("click",()=>{state.quando=v;qb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));marca();render()});
+      qb.append(b);
+    }
     chips(document.getElementById("f-abord"),abords,state.abord);
     chips(document.getElementById("f-formato"),FORMATOS,state.formato);
     document.querySelectorAll("#f-tipo button").forEach(b=>{
@@ -349,13 +395,31 @@ footer{font-size:14px;color:var(--mute)}
     s.replaceChildren("Atualizado em ",el("b",null,br(DATA.atualizado_em)),". "+ver+" de "+DATA.itens.length+" itens conferidos na fonte."+(DATA.proxima_atualizacao?" Próxima atualização em "+curta(DATA.proxima_atualizacao)+".":""));
     if(DATA.resumo){const r=document.getElementById("resumo");r.replaceChildren(el("b",null,"Nesta semana. "),DATA.resumo);r.hidden=false}
   }
+  function sync(){
+    document.querySelectorAll("#f-tipo button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===state.tipo)));
+    document.querySelectorAll("#f-quando button").forEach((x,i)=>x.setAttribute("aria-pressed",String(QUANDO[i][0]===state.quando)));
+    document.querySelectorAll("#f-abord button").forEach(x=>x.setAttribute("aria-pressed",String(state.abord.has(x.textContent))));
+    document.querySelectorAll("#f-formato button").forEach(x=>x.setAttribute("aria-pressed",String(state.formato.has(x.textContent))));
+    document.getElementById("f-grad").checked=state.grad;document.getElementById("f-busca").value=state.q;
+    save();marca();
+  }
+  function abrir(){
+    const id=decodeURIComponent(location.hash.slice(1));
+    if(!/^[a-z0-9-]+$/.test(id))return;
+    let a=document.getElementById(id);
+    if(!a&&DATA.itens.some(i=>i.id===id)){state.tipo="todos";state.quando="todos";state.abord.clear();state.formato.clear();state.grad=false;state.q="";sync();render();a=document.getElementById(id)}
+    if(!a)return;
+    const panel=document.getElementById("f-panel");panel.hidden=true;document.getElementById("f-mais").setAttribute("aria-expanded","false");
+    const d=a.querySelector("details");if(d)d.open=true;
+    a.scrollIntoView({block:"start"});
+  }
   function inst(){
     const ul=document.getElementById("inst");ul.textContent="";
     for(const i of DATA.instituicoes||[]){
       ul.append(el("li",null,i.link?el("a",{class:"n",href:i.link,target:"_blank",rel:"noopener"},i.nome):el("span",{class:"n"},i.nome),el("span",{class:"s"},i.situacao),i.contato?el("span",{class:"c"},i.contato):null));
     }
   }
-  fetch("dados.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;topo();setup();render();inst()}).catch(()=>{
+  fetch("dados.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;topo();setup();render();inst();abrir();addEventListener("hashchange",abrir)}).catch(()=>{
     document.getElementById("main").replaceChildren(el("p",{class:"empty"},"A lista não carregou. Recarregue a página em alguns minutos."));
     document.getElementById("stamp").textContent="";
   });
