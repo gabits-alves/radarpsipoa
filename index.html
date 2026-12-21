@@ -1,0 +1,278 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Radar Psi POA</title>
+<meta name="description" content="Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana e conferido na fonte.">
+<meta property="og:title" content="Radar Psi POA">
+<meta property="og:description" content="Extensões, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana.">
+<meta property="og:url" content="https://radarpsipoa.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://radarpsipoa.com.br/"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: agenda de estudos. Faixa de filtros fixa, cartões com canhoto de data à esquerda, três blocos por momento de entrada. */
+:root{
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#16202E; --muted:#5A6676; --line:#DAE0E8;
+  --accent:#12695E; --accent-soft:#DDEEEA; --chip:#EBEFF4;
+  --ok:#1D7A44; --ok-soft:#E1F2E7; --warn:#8A5A00; --warn-soft:#FBEFD6; --bad:#A3332B; --bad-soft:#F8E1DE;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10151D; --surface:#171E28; --ink:#E6EBF2; --muted:#9AA6B6; --line:#2A3442;
+  --accent:#5CC4B4; --accent-soft:#16332F; --chip:#212A36;
+  --ok:#6FD39A; --ok-soft:#163222; --warn:#E9B65A; --warn-soft:#3A2C10; --bad:#F08A80; --bad-soft:#3D1E1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151D; --surface:#171E28; --ink:#E6EBF2; --muted:#9AA6B6; --line:#2A3442;
+  --accent:#5CC4B4; --accent-soft:#16332F; --chip:#212A36;
+  --ok:#6FD39A; --ok-soft:#163222; --warn:#E9B65A; --warn-soft:#3A2C10; --bad:#F08A80; --bad-soft:#3D1E1B; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{display:grid;gap:12px;margin-bottom:24px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.lede{max-width:62ch;color:var(--muted);margin:0}
+.stamp{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.stamp b{color:var(--ink);font-weight:600}
+.notice{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted);max-width:72ch}
+.notice strong{color:var(--ink)}
+
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);margin-bottom:24px;display:grid;gap:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 14px;font:600 14px var(--f-body);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font:14px var(--f-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:76px}
+input[type="search"]{flex:1 1 220px;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 10px;font:15px var(--f-body)}
+label.check{display:inline-flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.count{font-size:14px;color:var(--muted);margin-left:auto}
+
+section.grp{margin-bottom:36px}
+section.grp>h2{font-size:1.35rem;font-weight:700;margin-bottom:4px}
+section.grp>p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.list{display:grid;gap:12px}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stub{border-right:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 6px;text-align:center;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.stub .d{font-size:24px;line-height:1;color:var(--ink)}
+.stub .m{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.stub .w{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.body{padding:14px 16px;display:grid;gap:8px;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.inst{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:1.08rem;font-weight:500;line-height:1.3;flex-basis:100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.tipo{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.st{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600}
+.st.verificado{background:var(--ok-soft);color:var(--ok)}
+.st.divergente{background:var(--ok-soft);color:var(--ok)}
+.st.pendente,.st.nao_confirmado{background:var(--warn-soft);color:var(--warn)}
+.st.link_quebrado{background:var(--bad-soft);color:var(--bad)}
+.st.instagram{background:var(--accent-soft);color:var(--accent)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.foot .nota{color:var(--muted);font-size:13px}
+
+.empty{padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.c{user-select:text;overflow-wrap:anywhere}
+.how{display:grid;gap:10px;max-width:70ch;font-size:15px}
+.how ol{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+
+@media (max-width:560px){
+  .card{grid-template-columns:58px minmax(0,1fr)}
+  .stub .d{font-size:20px}
+  dl{grid-template-columns:minmax(0,1fr)}
+  dt{margin-top:4px}
+  .lbl{min-width:0;flex-basis:100%}
+  .count{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--accent)}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Porto Alegre · Psicologia · graduação</div>
+    <h1>Radar Psi POA</h1>
+    <p class="lede">Cursos de extensão, grupos de estudo e eventos (congressos, jornadas, simpósios, seminários e palestras) abertos a estudantes em Porto Alegre, no RS e online. A lista é atualizada toda semana e cada item passa por uma checagem na fonte oficial.</p>
+    <div class="stamp" id="stamp"><span>Carregando dados…</span></div>
+    <div class="notice"><strong>Antes de se inscrever, confirme com a instituição.</strong> Os dados são coletados automaticamente dos sites oficiais. Datas, preços e vagas mudam. O selo de cada item mostra quando ele foi conferido.</div>
+  </header>
+
+  <div class="filters" role="region" aria-label="Filtros">
+    <div class="row">
+      <div class="seg" id="f-tipo" role="group" aria-label="Tipo">
+        <button type="button" data-v="todos" aria-pressed="true">Tudo</button>
+        <button type="button" data-v="extensao" aria-pressed="false">Extensão</button>
+        <button type="button" data-v="grupo" aria-pressed="false">Grupos de estudo</button>
+        <button type="button" data-v="evento" aria-pressed="false">Eventos</button>
+      </div>
+      <input type="search" id="f-busca" placeholder="Buscar autor, tema ou instituição" aria-label="Buscar">
+    </div>
+    <div class="row" id="f-abord"><span class="lbl">Abordagem</span></div>
+    <div class="row" id="f-formato"><span class="lbl">Formato</span></div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="f-grad"> Só os que aceitam graduação</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="empty">Carregando as oportunidades desta semana…</div>
+  </main>
+
+  <section class="grp" id="sem-oferta">
+    <h2>Sem oferta aberta agora</h2>
+    <p class="sub">Instituições conferidas que não têm extensão, grupo ou evento com data. Vale perguntar direto.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Instituição</th><th>O que há</th><th>Contato</th></tr></thead>
+      <tbody id="inst"><tr><td colspan="3">Carregando…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="grp how">
+    <h2>Como esta lista é feita</h2>
+    <ol>
+      <li>Toda semana uma busca percorre os sites das sociedades, institutos, universidades e agendas de eventos de Porto Alegre e do RS.</li>
+      <li>Uma segunda checagem, independente da primeira, abre cada link e compara datas, horários e preços com a página.</li>
+      <li>Cada item recebe um selo: <span class="st verificado">Verificado</span>, <span class="st pendente">Confirmar na fonte</span>, <span class="st instagram">Fonte: Instagram</span> ou <span class="st link_quebrado">Link fora do ar</span>.</li>
+      <li>Instituições que só divulgam no Instagram têm as legendas dos posts lidas toda semana. Esses itens não têm uma segunda fonte para comparar e levam o selo "Fonte: Instagram".</li>
+      <li>Itens que já terminaram saem da lista sozinhos.</li>
+    </ol>
+    <p>Quando a data aparece só na arte do post, e não na legenda, a leitura automática não consegue pegar. Esses eventos entram quando alguém envia o print.</p>
+  </section>
+
+  <footer id="foot">Radar Psi POA. Mantido por estudantes de Psicologia.</footer>
+</div>
+
+<script>
+(function(){
+  const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const DIA=["dom","seg","ter","qua","qui","sex","sáb"];
+  const FORMATOS=["Online","Presencial","Híbrido","EaD"];
+  const ST={verificado:"Verificado",divergente:"Corrigido",pendente:"Checagem pendente",nao_confirmado:"Confirmar na fonte",link_quebrado:"Link fora do ar",instagram:"Fonte: Instagram"};
+  let DATA=null;
+  const state={tipo:"todos",abord:new Set(),formato:new Set(),grad:false,q:""};
+  try{const s=JSON.parse(localStorage.getItem("radar-filtros")||"null");if(s){state.tipo=s.tipo||"todos";state.abord=new Set(s.abord||[]);state.formato=new Set(s.formato||[]);state.grad=!!s.grad;}}catch(e){}
+  function save(){try{localStorage.setItem("radar-filtros",JSON.stringify({tipo:state.tipo,abord:[...state.abord],formato:[...state.formato],grad:state.grad}))}catch(e){}}
+
+  const pad=n=>String(n).padStart(2,"0");
+  const now=new Date(); const HOJE=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  function parse(iso){const [y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d)}
+  function br(iso){if(!iso)return "";const d=parse(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
+  function curta(iso){const d=parse(iso);return pad(d.getDate())+"/"+pad(d.getMonth()+1)}
+  function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+
+  function fmtBucket(f){f=(f||"").toLowerCase();const out=[];if(f.includes("online"))out.push("Online");if(f.includes("presencial"))out.push("Presencial");if(f.includes("híbrido")||f.includes("hibrido"))out.push("Híbrido");if(f.includes("ead"))out.push("EaD");return out}
+  function aceitaGrad(t){return /^sim/i.test(t||"")||/estudante|interessados|não exige/i.test(t||"")}
+  function ativo(it){return !it.fim||it.fim>=HOJE}
+  function grupo(it){
+    if(it.formato==="EaD")return "ead";
+    if(it.inicio&&it.inicio>=HOJE)return "breve";
+    return "andamento";
+  }
+  function passa(it){
+    if(state.tipo!=="todos"&&it.tipo!==state.tipo)return false;
+    if(state.abord.size&&!state.abord.has(it.abordagem))return false;
+    if(state.formato.size){const b=fmtBucket(it.formato);if(b.length&&!b.some(x=>state.formato.has(x)))return false}
+    if(state.grad&&!aceitaGrad(it.graduacao))return false;
+    if(state.q){const h=[it.instituicao,it.titulo,it.tema,it.abordagem,it.local].join(" ").toLowerCase();if(!h.includes(state.q))return false}
+    return true;
+  }
+
+  function stub(it){
+    const s=el("div",{class:"stub","aria-hidden":"true"});
+    if(it.inicio&&it.inicio>=HOJE){const d=parse(it.inicio);s.append(el("span",{class:"w"},DIA[d.getDay()]),el("span",{class:"d"},pad(d.getDate())),el("span",{class:"m"},MES[d.getMonth()]+" "+String(d.getFullYear()).slice(2)))}
+    else if(it.formato==="EaD"){s.append(el("span",{class:"d"},"EaD"),el("span",{class:"m"},"no ritmo"))}
+    else{s.append(el("span",{class:"d"},"↻"),el("span",{class:"m"},it.tipo==="grupo"?"em curso":"em curso"))}
+    return s;
+  }
+  function card(it){
+    const st=el("span",{class:"st "+(it.status||"pendente")},(ST[it.status]||"Checagem pendente")+(it.verificado_em&&(it.status==="verificado"||it.status==="divergente"||it.status==="instagram")?" em "+curta(it.verificado_em):""));
+    const tags=el("div",{class:"tags"},el("span",{class:"tag tipo"},it.tipo==="grupo"?"Grupo de estudo":it.tipo==="evento"?"Evento":"Extensão"),el("span",{class:"tag"},it.abordagem),it.formato?el("span",{class:"tag"},it.formato):null,st);
+    const dl=el("dl");
+    const add=(k,v)=>{if(v){dl.append(el("dt",null,k),el("dd",null,v))}};
+    add("Tema",it.tema);add("Quando",it.datas);add("Horário",it.horario);add("Local",it.local);add("Graduação",it.graduacao);add("Custo",it.custo);add("Inscrição",it.inscricao);
+    const foot=el("div",{class:"foot"});
+    if(it.link)foot.append(el("a",{href:it.link,target:"_blank",rel:"noopener"},"Página oficial ↗"));
+    if(it.nota)foot.append(el("span",{class:"nota"},it.nota));
+    return el("article",{class:"card"},stub(it),el("div",{class:"body"},el("div",{class:"head"},el("span",{class:"inst"},it.instituicao),el("h3",null,it.titulo)),tags,dl,foot));
+  }
+
+  const GRUPOS=[
+    ["breve","Começa em breve","Ordenado pela data de início."],
+    ["andamento","Em andamento ou entrada contínua","Grupos e cursos já começados. Muitos aceitam entrada no meio ou abrem vaga no próximo semestre."],
+    ["ead","EaD no seu ritmo","Cursos gravados, sem dia fixo."]
+  ];
+  function render(){
+    const main=document.getElementById("main");main.textContent="";
+    const vis=DATA.itens.filter(ativo).filter(passa);
+    document.getElementById("count").textContent=vis.length+(vis.length===1?" oportunidade":" oportunidades");
+    if(!vis.length){main.append(el("div",{class:"empty"},"Nada com esses filtros. Tire um filtro para ver mais."));return}
+    for(const [k,t,sub] of GRUPOS){
+      const its=vis.filter(i=>grupo(i)===k).sort((a,b)=>(a.inicio||"9999").localeCompare(b.inicio||"9999")||a.instituicao.localeCompare(b.instituicao));
+      if(!its.length)continue;
+      const list=el("div",{class:"list"});its.forEach(i=>list.append(card(i)));
+      main.append(el("section",{class:"grp"},el("h2",null,t+" ("+its.length+")"),el("p",{class:"sub"},sub),list));
+    }
+  }
+  function chips(box,values,set){
+    for(const v of values){
+      const b=el("button",{type:"button",class:"chip","aria-pressed":String(set.has(v))},v);
+      b.addEventListener("click",()=>{set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",String(set.has(v)));save();render()});
+      box.append(b);
+    }
+  }
+  function setup(){
+    const abords=[...new Set(DATA.itens.map(i=>i.abordagem))].sort((a,b)=>a==="Outras abordagens"?1:b==="Outras abordagens"?-1:a.localeCompare(b));
+    [...state.abord].forEach(a=>{if(!abords.includes(a))state.abord.delete(a)});
+    chips(document.getElementById("f-abord"),abords,state.abord);
+    chips(document.getElementById("f-formato"),FORMATOS,state.formato);
+    document.querySelectorAll("#f-tipo button").forEach(b=>{
+      b.setAttribute("aria-pressed",String(b.dataset.v===state.tipo));
+      b.addEventListener("click",()=>{state.tipo=b.dataset.v;document.querySelectorAll("#f-tipo button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));save();render()});
+    });
+    const g=document.getElementById("f-grad");g.checked=state.grad;g.addEventListener("change",()=>{state.grad=g.checked;save();render()});
+    document.getElementById("f-busca").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render()});
+  }
+  function stamp(){
+    const s=document.getElementById("stamp");s.textContent="";
+    const ver=DATA.itens.filter(i=>i.status==="verificado"||i.status==="divergente").length;
+    s.append(el("span",null,"Atualizado em ",el("b",null,br(DATA.atualizado_em))));
+    s.append(el("span",null,el("b",null,ver+" de "+DATA.itens.length)," itens verificados"));
+    if(DATA.proxima_atualizacao)s.append(el("span",null,"Próxima atualização: ",el("b",null,br(DATA.proxima_atualizacao))));
+    if(DATA.resumo){document.querySelector(".lede").after(el("p",{class:"lede"},DATA.resumo))}
+  }
+  function inst(){
+    const tb=document.getElementById("inst");tb.textContent="";
+    for(const i of DATA.instituicoes||[]){
+      tb.append(el("tr",null,el("td",null,i.link?el("a",{href:i.link,target:"_blank",rel:"noopener"},i.nome):i.nome),el("td",null,i.situacao),el("td",{class:"c"},i.contato)));
+    }
+  }
+  fetch("dados.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;stamp();setup();render();inst()}).catch(()=>{
+    document.getElementById("main").innerHTML="";
+    document.getElementById("main").append(el("div",{class:"empty"},"Não foi possível carregar a lista agora. Recarregue a página em alguns minutos."));
+    document.getElementById("stamp").textContent="";
+  });
+})();
+</script>
+
+</body></html>
