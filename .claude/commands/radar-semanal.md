@@ -58,7 +58,7 @@ Itens que você não conseguiu verificar ficam "nao_confirmado" e não somem da 
 
 ETAPA 4. MONTAR O dados.json NOVO
 Mantenha EXATAMENTE o esquema atual:
-{ "atualizado_em": "AAAA-MM-DD" (hoje), "verificado_em": "AAAA-MM-DD" (hoje), "proxima_atualizacao": "AAAA-MM-DD" (próximo domingo), "resumo": "1 ou 2 frases curtas sobre a semana, sem travessões", "itens": [...], "instituicoes": [...] }
+{ "atualizado_em": "AAAA-MM-DD" (hoje), "verificado_em": "AAAA-MM-DD" (hoje), "proxima_atualizacao": "AAAA-MM-DD" (próxima segunda-feira), "resumo": "1 ou 2 frases curtas sobre a semana, sem travessões", "itens": [...], "instituicoes": [...] }
 Cada item: { id (estável: mantenha o id de itens já existentes; novos em kebab-case instituicao-tema, só letras minúsculas, números e hífens), tipo ("extensao" | "grupo" | "evento"), instituicao, titulo, abordagem (UM destes valores: "Psicanálise", "Sistêmica", "TCC e terceira onda", "Análise do comportamento", "Organizacional e trabalho", "Outras abordagens"; ACT e FAP entram em "TCC e terceira onda"), tema (opcional), formato ("Online" | "Presencial" | "Híbrido" | "EaD" | texto curto se variar), local, horario, datas (texto legível), inicio ("AAAA-MM-DD" ou null), fim ("AAAA-MM-DD" ou null), graduacao (começar com "Sim" quando aceita estudantes), custo, inscricao, link, status ("verificado" | "divergente" | "nao_confirmado" | "link_quebrado" | "instagram"), verificado_em (AAAA-MM-DD ou null), nota, origem (só "print" ou "instagram"; itens da web não têm esse campo) }.
 Dicas para a página funcionar bem:
 - Em "horario", escreva o dia da semana por extenso quando a fonte disser (ex.: "Terças, 20h15 às 21h30"). A página usa isso para marcar o dia na faixa da semana.

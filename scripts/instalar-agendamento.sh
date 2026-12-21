@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Agenda a atualização do Radar para todo domingo às 20h37 (horário do Mac).
+# Agenda a atualização do Radar para toda segunda às 9h (horário do Mac).
 # Rode uma vez, de dentro da pasta do repositório: zsh scripts/instalar-agendamento.sh
 set -e
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,9 +22,9 @@ cat > "$PLIST" <<EOF
   </array>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Weekday</key><integer>0</integer>
-    <key>Hour</key><integer>20</integer>
-    <key>Minute</key><integer>37</integer>
+    <key>Weekday</key><integer>1</integer>
+    <key>Hour</key><integer>9</integer>
+    <key>Minute</key><integer>0</integer>
   </dict>
   <key>StandardOutPath</key><string>$REPO/logs/launchd.log</string>
   <key>StandardErrorPath</key><string>$REPO/logs/launchd.log</string>
@@ -35,5 +35,5 @@ EOF
 mkdir -p "$REPO/logs"
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Agendado: todo domingo às 20h37. Para rodar agora: launchctl kickstart gui/$(id -u)/$LABEL"
+echo "Agendado: toda segunda às 9h. Para rodar agora: launchctl kickstart gui/$(id -u)/$LABEL"
 echo "Para desfazer: launchctl bootout gui/$(id -u)/$LABEL && rm \"$PLIST\""
