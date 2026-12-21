@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Task",
+      "Agent",
+      "Bash(git pull:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(python3:*)",
+      "Bash(mkdir:*)",
+      "Bash(date:*)",
+      "Bash(TZ=America/Sao_Paulo date:*)",
+      "mcp__apify__call-actor",
+      "mcp__apify__get-actor-run",
+      "mcp__apify__get-dataset-items",
+      "mcp__apify__fetch-actor-details"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(git reset:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Edit(index.html)",
+      "Write(index.html)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(scripts/**)",
+      "Write(scripts/**)"
+    ]
+  }
+}
