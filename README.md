@@ -1,6 +1,6 @@
 # Radar Psi POA
 
-Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes de graduação.
+Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre, abertos a estudantes de graduação.
 
 Página: https://radarpsipoa.com.br
 
