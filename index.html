@@ -52,10 +52,13 @@ mark{background:var(--mark);color:var(--markink);font-weight:600;padding:0 2px;b
 .ni{color:var(--muted)}
 
 /* topo: texto simples, sem fundo */
-.topo{padding-block:20px 12px}
-h1{font:600 max(2rem,2.9vw)/1.12 var(--sans);letter-spacing:-.0225em;margin:0 0 6px}
-.lede{margin:0;font-size:17px;line-height:1.5;max-width:46ch}
+.topo{padding-block:14px 4px}
+h1{font:600 max(2rem,2.9vw)/1.12 var(--sans);letter-spacing:-.0225em;margin:0 0 4px}
+.lede{margin:0;font-size:17px;line-height:1.45;max-width:46ch}
 .stamp{margin:6px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.01125em}
+.canal{margin:2px 0 0}
+.canal a,.canal-rod a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+.canal-rod{margin-top:12px!important}
 
 /* barra fixa de atalhos */
 .barra{position:sticky;top:0;z-index:5;background:var(--canvas);box-shadow:0 1px 0 var(--hair);padding-top:env(safe-area-inset-top,0px)}
@@ -82,8 +85,8 @@ main{padding-bottom:40px}
 .sec+.sec{margin-top:40px}
 .sec>h2{font:600 max(1.5rem,1.85vw)/1.2 var(--sans);letter-spacing:-.0225em;margin:0}
 .sec>.sub{margin:4px 0 0;font-size:15px;color:var(--muted)}
-.aviso{margin:10px 0 0;font-size:15px;color:var(--ink)}
-.mes{font:600 17px/1.3 var(--sans);letter-spacing:-.01875em;margin:24px 0 10px;color:var(--muted)}
+.aviso{margin:6px 0 0;font-size:15px;color:var(--ink)}
+.mes{font:600 17px/1.3 var(--sans);letter-spacing:-.01875em;margin:16px 0 8px;color:var(--muted)}
 .grupo-h{margin:24px 0 10px;font:600 17px/1.3 var(--sans);letter-spacing:-.01875em}
 .grupo-h span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 ol.itens{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -197,6 +200,7 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
   <h1>Radar Psi POA</h1>
   <p class="lede">Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre, abertos a estudantes.</p>
   <p class="stamp" id="stamp">Carregando a lista</p>
+  <p class="canal"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Receba os eventos no canal do WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
 </header>
 
 <div class="barra">
@@ -242,6 +246,7 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
         <p style="margin-top:12px">Eventos divulgados só em imagem, sem a data escrita na legenda, podem ficar de fora.</p>
         <p style="margin-top:8px" id="conferidos"></p>
       </details>
+      <p class="canal-rod"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Siga o canal do Radar no WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
       <p class="fim">Radar Psi POA. Atualizado às segundas. Confirme com a instituição antes de se inscrever.</p>
     </footer>
   </div>

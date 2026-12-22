@@ -14,3 +14,6 @@ Regras para qualquer trabalho neste repositório:
 - Itens com `"origem": "print"` no `dados.json` são preservados exatamente como estão.
 - Não diga na página nem nos dados que a pesquisa é feita com IA, nem quem mantém o Radar.
 - Mudanças de visual em `index.html` só quando Gabriel pedir.
+- O arquivo `CNAME` liga o site ao domínio. Ele fica no repositório e tem uma única linha: `radarpsipoa.com.br`. Nunca o apague, mova ou edite.
+- Antes de cada commit, inclusive na atualização semanal, rode `cat CNAME`. Se faltar ou tiver qualquer outra coisa, restaure com `printf 'radarpsipoa.com.br\n' > CNAME` e conte isso no relatório da semana.
+- Faça commit só dos arquivos da tarefa, pelo nome. Não use `git add -A` nem `git add .`.
