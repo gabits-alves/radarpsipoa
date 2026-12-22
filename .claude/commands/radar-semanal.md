@@ -85,3 +85,17 @@ Grave `relatorios/AAAA-MM-DD.md` (crie a pasta se faltar) ANTES do commit da eta
 - a lista "PRECISA DE PRINT" (instituição + link do post), se houver;
 - as 3 oportunidades mais próximas.
 Sem travessões, frases curtas. No fim da execução, imprima o mesmo relatório como sua resposta final.
+
+ETAPA 6B. RASCUNHO PARA O CANAL DO WHATSAPP
+No fim do relatório da etapa 6, antes do commit, acrescente a seção "RASCUNHO PARA O CANAL", com um bloco de código pronto para Gabriel copiar e colar no canal. Monte o texto só com o dados.json novo:
+- Primeira linha: `*Radar Psi POA · semana de DD/MM*` (a data de hoje).
+- Bloco `*Prazos perto do fim*`: itens com "até DD/MM" em custo ou inscricao que vence nos próximos 7 dias. Diga o prazo como está no dado. Se não houver, tire o bloco.
+- Bloco `*Começa nas próximas semanas*`: de 3 a 5 itens com inicio nos próximos 30 dias, em ordem de data. Dê preferência a eventos e a itens com preço de estudante ou gratuitos. Cada item em uma linha: `• DD/MM, dia e horário · título curto (instituição, formato ou local) · preço`.
+- Embaixo de cada item, o link `radarpsipoa.com.br/#id` com o id do item.
+- Fim: `Lista completa, com filtros e links de inscrição: radarpsipoa.com.br` e `Sugira um evento: forms.gle/25LX2Qwo9iocYmBu7`.
+Regras do rascunho:
+- Copie datas, horários e preços do dado, sem arredondar nem resumir. Se o preço for longo ou tiver condições, escreva "valores no site". Se o dado diz "Não informado", não cite o campo.
+- Itens com status "nao_confirmado" só entram com "(confirme no site)" no fim da linha. Itens "link_quebrado" não entram.
+- No máximo 900 caracteres. Use só *negrito* do WhatsApp, sem emoji e sem travessões.
+- Não diga quem mantém o Radar nem como a lista é feita.
+- O rascunho não é publicado por você. Gabriel publica no canal à mão.
