@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://radarpsipoa.com.br/">
 <title>Radar Psi POA</title>
-<meta name="claude:search" content="Lista semanal de cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no Rio Grande do Sul, abertos a estudantes. A pessoa filtra por tipo, abordagem e formato, busca por tema ou instituição e vê em cada item o dia da semana, o preço e o prazo de inscrição, com um link para mandar o item no WhatsApp. Parece uma agenda de semestre com marca-texto nos prazos.">
+<meta name="claude:search" content="Lista semanal de cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no Rio Grande do Sul, abertos a estudantes. A pessoa filtra por tipo, abordagem e formato, busca por tema ou instituição e vê em cada item o dia da semana, o preço e o prazo de inscrição, com um link para mandar o item no WhatsApp. Parece um cartaz de rua em faixas roxas e amarelas, com busca e filtros num painel retrátil à esquerda e a lista por mês.">
 <meta name="description" content="Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana e conferido na fonte.">
 <meta property="og:title" content="Radar Psi POA">
 <meta property="og:description" content="Extensões, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes. Atualizado toda semana.">
@@ -15,222 +15,300 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@700..900&display=swap">
 <style>
-/* Referência visual: princípios do DESIGN.md (papel tingido, folhas brancas, uma cor de ação, marca-texto). */
+/* Tokens e regras visuais: DESIGN.md */
 :root{
   color-scheme:light dark;
-  --canvas:light-dark(#F5FAF6,#0B151B);
-  --sheet:light-dark(#FFFFFF,#1B2930);
-  --tint:light-dark(#F4F5F5,#131F25);
-  --ink:light-dark(#29353C,#E1E5E8);
-  --muted:light-dark(#5F686D,#A3ACB1);
-  --edge:light-dark(#7E878C,#7E878C);
-  --hair:light-dark(#EAEBEC,rgba(225,229,232,.12));
-  --acao:#0E6B67;
-  --acao-txt:light-dark(#0E6B67,#6CCBC3);
-  --acao-wash:light-dark(rgba(14,107,103,.10),rgba(108,203,195,.16));
-  --mark:light-dark(#FFDC74,#5D4186);
-  --markink:light-dark(#29353C,#FFFFFF);
-  --cap:#B8402C;
-  --bad:light-dark(#B23A2A,#F2948A);
-  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gut:max(16px,env(safe-area-inset-left,0px));
-  --ring:inset 0 0 0 1px light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08));
-  --ramp:0 1px 1px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.2)),0 2px 4px -1px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.2)),0 6px 12px -4px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.2)),0 12px 24px -8px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.2));
+  /* fixas */
+  --ceu:#4A1550;--rio:#2E0B36;--tinta:#2E0B36;--lilas:#E9CFE6;
+  --sol1:#FFC93C;--sol3:#E2493B;--sol4:#A8275F;
+  /* mudam com o tema */
+  --bg:light-dark(#F4EDE9,#1C0922);
+  --folha:light-dark(#FFFFFF,#2A1131);
+  --ink:light-dark(#2E0B36,#F8ECF3);
+  --ink2:light-dark(#6B4F70,#C9B2CB);
+  --line:light-dark(#DCCFD6,#43264B);
+  --link:light-dark(#A8275F,#FF9FB4);
+  /* tipografia */
+  --disp:Gabarito,"Trebuchet MS",sans-serif;
+  --texto:Figtree,system-ui,sans-serif;
+  --t-nome:clamp(52px,8.4vw,104px);
+  --t-secao:clamp(32px,4vw,48px);
+  --t-mes:clamp(32px,3.4vw,40px);
+  --t-dia:clamp(34px,3.6vw,44px);
+  --t-item:clamp(18px,1.6vw,20px);
+  /* forma */
+  --canto:0;--pilula:50px;
+  --largura:1200px;--secao:clamp(48px,7vw,80px);
+  --foco:var(--link);
 }
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 var(--sans);letter-spacing:-.01875em;overflow-x:clip}
-a{color:var(--acao-txt);text-decoration:underline;text-decoration-thickness:max(1px,.07em);text-underline-offset:.15em}
-:focus-visible{outline:3px solid var(--acao-txt);outline-offset:2px;border-radius:6px}
-button{font:inherit;color:inherit;letter-spacing:inherit}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--texto);font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:720px;margin-inline:auto;padding-inline:var(--gut)}
-mark{background:var(--mark);color:var(--markink);font-weight:600;padding:0 2px;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ni{color:var(--muted)}
+.wrap{width:100%;max-width:calc(var(--largura) + 40px);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.t-secao{font:900 var(--t-secao)/1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+mark{background:var(--sol1);color:var(--tinta);font-weight:700;padding:1px 6px;white-space:nowrap}
+.ni{color:var(--ink2);font-weight:400}
 
-/* topo: texto simples, sem fundo */
-.topo{padding-block:14px 4px}
-h1{font:600 max(2rem,2.9vw)/1.12 var(--sans);letter-spacing:-.0225em;margin:0 0 4px}
-.lede{margin:0;font-size:17px;line-height:1.45;max-width:46ch}
-.stamp{margin:6px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.01125em}
-.canal{margin:2px 0 0}
-.canal a,.canal-rod a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
-.canal-rod{margin-top:12px!important}
-.sugira{margin-top:20px;display:grid;gap:6px}
-.btn2.sug{margin-top:4px;font-weight:600;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--edge);padding:0 16px}
+/* céu */
+.ceu{background:var(--ceu);color:#fff;--foco:#fff}
+.ceu a,.rodape a{color:#fff}
+.ceu-in{display:grid;gap:24px;padding-block:32px}
+h1{font:900 var(--t-nome)/.92 var(--disp);letter-spacing:-.02em}
+h1 span{white-space:nowrap}
+.lede{font-size:clamp(17px,1.7vw,20px);line-height:1.45;max-width:40ch}
+.stamp{margin-top:16px;font-size:14px;line-height:1.4;color:var(--lilas)}
+.canal a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
-/* barra fixa de atalhos */
-.barra{position:sticky;top:0;z-index:5;background:var(--canvas);box-shadow:0 1px 0 var(--hair);padding-top:env(safe-area-inset-top,0px)}
-.barra-in{display:flex;gap:8px;align-items:center;padding-block:8px}
-.rapidos{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-right:16px;mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
-.rapidos::-webkit-scrollbar{display:none}
-.rapidos>*{flex:none}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:.375em;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--edge);color:var(--ink);font:500 15px var(--sans);letter-spacing:-.01875em;cursor:pointer;white-space:nowrap;position:relative;user-select:none}
-.chip[aria-pressed=true],.chip:has(input:checked){background:var(--acao);box-shadow:none;color:#fff}
+/* forma do tipo de atividade */
+.forma{flex:none;display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-radius:50%}
+.forma.evento{background:currentColor}
+.forma.grupo{border-radius:0}
+
+/* prazo acabando */
+.prazos{background:var(--sol1);color:var(--tinta);--foco:var(--tinta)}
+.prazos-in{display:grid;gap:24px;padding-block:32px}
+.prazos ul{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.prazos .falta{font:900 28px/1 var(--disp);letter-spacing:-.02em}
+.prazos a{display:inline-block;padding-block:11px;margin-block:-3px -7px;color:var(--tinta);font:700 var(--t-item)/1.25 var(--disp);text-wrap:pretty}
+.prazos .det{margin-top:4px;font-size:14px;line-height:1.4}
+
+/* barra fixa */
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+.barra-in{display:flex;align-items:center;gap:clamp(16px,3vw,40px);max-width:none}
+.abas{display:flex;gap:clamp(14px,3vw,32px)}
+.aba{position:relative;min-height:56px;padding:0;border:0;background:none;font-weight:700;white-space:nowrap;cursor:pointer}
+.aba[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--sol3)}
+.aba:focus-visible{outline-offset:-3px}
+.b-filtros{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--canto);background:none;font-weight:700;cursor:pointer}
+.b-filtros[aria-expanded=true],.b-filtros:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:27em){.b-filtros{padding:0 9px}.b-filtros{position:relative}.b-filtros .rot{display:none}#b-n{position:absolute;top:-4px;right:-8px;min-width:20px;padding:0 4px;background:var(--ink);color:var(--bg);font-size:13px;line-height:20px;text-align:center}}
+
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:var(--pilula);background:var(--bg);color:var(--ink);font-weight:600;white-space:nowrap;cursor:pointer;user-select:none}
+.chip:hover{text-decoration:underline;text-underline-offset:.18em}
+.chip[aria-pressed=true],.chip:has(input:checked){background:var(--ink);color:var(--bg)}
 .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.chip:has(input:focus-visible){outline:3px solid var(--acao-txt);outline-offset:2px}
-.chip-f{flex:none;font-weight:600}
-.chip-f .n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--mark);color:var(--markink);font-size:13px;font-weight:600}
-.chip svg{flex:none}
+.chip:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
 
-/* contagem */
-.conta{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;margin:0;padding-top:6px;font-size:15px;color:var(--muted);min-height:44px}
-.conta b{color:var(--ink);font-weight:600}
-.link-btn{background:none;border:0;padding:0 4px;min-height:44px;color:var(--acao-txt);text-decoration:underline;text-underline-offset:.15em;cursor:pointer;font:500 15px var(--sans)}
+/* busca e contagem */
+.flab,legend{display:block;font-weight:700;padding:0;margin-bottom:8px}
+#f-busca{display:block;width:100%;height:48px;padding:0 14px;border:1px solid var(--ink2);border-radius:var(--canto);background:var(--folha);color:var(--ink);font:400 16px var(--texto);-webkit-appearance:none;appearance:none}
+#f-busca::placeholder{color:var(--ink2);opacity:1}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.conta{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;min-height:44px;padding-top:24px;color:var(--ink2)}
+.conta b{color:var(--ink)}
+.link-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.link-btn svg{fill:none}
+.link-btn[aria-pressed=true] svg{fill:currentColor}
 
-/* seções */
-main{padding-bottom:40px}
-.sec{margin-top:8px}
-.sec+.sec{margin-top:40px}
-.sec>h2{font:600 max(1.5rem,1.85vw)/1.2 var(--sans);letter-spacing:-.0225em;margin:0}
-.sec>.sub{margin:4px 0 0;font-size:15px;color:var(--muted)}
-.aviso{margin:6px 0 0;font-size:15px;color:var(--ink)}
-.mes{font:600 17px/1.3 var(--sans);letter-spacing:-.01875em;margin:16px 0 8px;color:var(--muted)}
-.grupo-h{margin:24px 0 10px;font:600 17px/1.3 var(--sans);letter-spacing:-.01875em}
-.grupo-h span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
-ol.itens{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+/* lista por mês */
+main{padding-bottom:var(--secao)}
+.sec{margin-top:24px}
+.sec+.sec{margin-top:var(--secao)}
+.sub,.aviso{margin-top:8px;max-width:64ch}
+.sub{color:var(--ink2)}
+.mes{margin-top:32px;border-top:2px solid var(--ink)}
+.mes h3{padding-block:16px 8px;font:900 var(--t-mes)/1 var(--disp);letter-spacing:-.02em}
+.mes h3 span{display:block;margin-top:8px;font:400 14px/1.4 var(--texto);letter-spacing:0;color:var(--ink2)}
+ol.itens{list-style:none;margin:0;padding:0}
+ol.itens>li+li{border-top:1px solid var(--line)}
 
-/* item: folha branca sobre o papel */
-.it{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;grid-template-areas:"selo cab" "tags tags" "fatos fatos" "acoes acoes" "painel painel";padding:14px;border-radius:.75em;background:var(--sheet);box-shadow:var(--ring),var(--ramp)}
-.it.sem-selo{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "tags" "fatos" "acoes" "painel"}
-.it:target{box-shadow:inset 0 0 0 2px var(--acao-txt),var(--ramp)}
-.selo{grid-area:selo;align-self:start;display:flex;flex-direction:column;align-items:center;overflow:hidden;border-radius:.5em;background:var(--sheet);box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.11),rgba(255,255,255,.14)),var(--ramp);text-align:center}
-.selo .cap{display:block;width:100%;padding:4px 0;background:var(--cap);color:#fff;font:600 11px/1 var(--sans);letter-spacing:0;text-transform:uppercase}
-.selo .dd{display:block;padding-top:6px;font:400 27px/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}
-.selo .ds{display:block;padding:2px 0 6px;font:500 12px/1.2 var(--sans);color:var(--muted)}
-.cab{grid-area:cab}
-.kicker{margin:0 0 2px;font:600 13px/1.3 var(--sans);letter-spacing:-.01125em;color:var(--muted)}
-.tit{font:600 max(1.125rem,1.32vw)/1.35 var(--sans);letter-spacing:-.01875em;margin:0;text-wrap:pretty}
-.org{margin:2px 0 0;font-size:15px;color:var(--muted)}
-.tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{display:inline-flex;align-items:center;min-height:24px;padding:1px 7px;border-radius:3px;font:600 13px/1.2 var(--sans);letter-spacing:-.01125em}
-.tag.gratis{background:var(--acao-wash);color:var(--acao-txt)}
-.tag.prazo{background:var(--mark);color:var(--markink);border-radius:0}
-.tag.alerta{box-shadow:inset 0 0 0 1px var(--bad);color:var(--bad)}
-.tag.neutra{background:var(--tint);color:var(--ink)}
-.fatos{grid-area:fatos;display:grid;grid-template-columns:56px minmax(0,1fr);gap:3px 12px;margin:12px 0 0;font-size:15px;line-height:1.45}
-.fatos dt{color:var(--muted);font-size:13px;font-weight:500;padding-top:2px;letter-spacing:-.01125em}
+.it{--col:52px;border-left:0 solid var(--sol1)}
+.it:has(.abre[aria-expanded=true]){background:var(--folha)}
+.it.alvo{border-left-width:8px}
+.linha{position:relative;display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:12px 12px;padding:16px 8px 16px 0}
+.it:has(.abre[aria-expanded=true]) .linha,.it.alvo .linha{padding-left:8px}
+.linha>*{grid-column:2}
+.linha>.dia{grid-column:1;grid-row:1/span 3}
+.sem-dia .linha{grid-template-columns:minmax(0,1fr)}
+.sem-dia .linha>*{grid-column:1}
+.dia b{display:block;font:900 var(--t-dia)/.9 var(--disp);letter-spacing:-.02em}
+.dia span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--ink2)}
+.tit{font:700 var(--t-item)/1.25 var(--disp);text-wrap:pretty}
+.abre{display:inline;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.abre::after{content:"";position:absolute;inset:0}
+.linha:hover .abre{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.abre:focus-visible{outline:0}
+.abre:focus-visible::after{outline:3px solid var(--foco);outline-offset:-3px}
+.org{margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;font-size:14px;line-height:1.4;color:var(--ink2)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.quando,.valor{display:grid;gap:4px;align-content:start;overflow-wrap:anywhere}
+.quando small,.valor small{font-size:14px;line-height:1.4;color:var(--ink2)}
+.valor p{font-weight:600}
+.valor a{position:relative;z-index:1}
+
+.painel{padding:0 12px 24px 8px}
+.fatos{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 16px;margin:0;padding-top:16px;border-top:1px solid var(--line);max-width:72ch}
+.fatos dt{color:var(--ink2);font-size:14px;line-height:24px}
 .fatos dd{margin:0;overflow-wrap:anywhere}
-.acoes{grid-area:acoes;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:.375em;background:var(--acao);color:#fff;font:500 16px var(--sans);letter-spacing:-.01875em;text-decoration:none;cursor:pointer}
-.btn:hover{text-decoration:underline;text-underline-offset:.15em}
-.btn2{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:.375em;background:var(--tint);color:var(--ink);font:500 15px var(--sans);letter-spacing:-.01875em;text-decoration:none;cursor:pointer}
-.btn2:hover{box-shadow:inset 0 0 0 1px var(--edge)}
-.btn2[aria-pressed=true]{background:var(--acao-wash);color:var(--acao-txt)}
-.btn2 svg{fill:none}
-.btn2[aria-pressed=true] svg{fill:currentColor}
-.semlink{margin:0;font-size:15px;color:var(--bad);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.abre::after{content:"";width:7px;height:7px;margin-left:2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-.abre[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
-.painel{grid-area:painel;margin-top:12px;padding-top:12px;box-shadow:0 -1px 0 var(--hair)}
-.painel .fatos{margin-top:0}
-.painel .acoes{margin-top:10px}
-.nota{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.nota{margin-top:12px;font-size:14px;line-height:1.4;color:var(--ink2);max-width:72ch}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:var(--canto);font:700 16px/1.25 var(--texto);text-decoration:none;cursor:pointer}
+.btn{border:0;background:var(--sol4);color:#fff}
+.btn2{border:2px solid var(--ink);background:none;color:var(--ink)}
+.btn:hover,.btn2:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.semlink{font-weight:700}
 
-/* estados */
-.vazio{margin-top:16px;padding:24px;border-radius:.75em;background:var(--sheet);box-shadow:var(--ring),var(--ramp)}
-.vazio .t{font:600 20px/1.3 var(--sans);letter-spacing:-.0225em;margin:0 0 6px}
-.vazio p{margin:0 0 16px;color:var(--muted)}
+.vazio{margin-top:24px;padding-top:24px;border-top:2px solid var(--ink)}
+.vazio .t{font:900 var(--t-mes)/1 var(--disp);letter-spacing:-.02em}
+.vazio p+p{margin-top:8px}
+.vazio .btn2{margin-top:24px}
 
 /* filtros */
-dialog.folha{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:88dvh;border-radius:12px 12px 0 0;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-dialog.folha::backdrop{background:rgba(11,21,27,.5)}
-.fbox{padding:16px var(--gut) 0}
-.fhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
-.fhead h2{font:600 22px/1.2 var(--sans);letter-spacing:-.0225em;margin:0}
-.fechar{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:.375em;background:var(--tint);cursor:pointer}
-.flab{display:block;font:600 14px var(--sans);margin:12px 0 6px}
-#f-busca{width:100%;height:48px;border:0;box-shadow:inset 0 0 0 1px var(--edge);background:var(--sheet);color:var(--ink);border-radius:.375em;padding:0 14px;font:16px var(--sans);letter-spacing:-.01875em}
-#f-busca::placeholder{color:var(--muted);opacity:1}
-fieldset{border:0;margin:16px 0 0;padding:0}
-legend{font:600 14px var(--sans);padding:0;margin-bottom:8px}
-.op{display:flex;flex-wrap:wrap;gap:8px}
-.ffoot{position:sticky;bottom:0;display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:20px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--sheet);box-shadow:0 -1px 0 var(--hair)}
-.ffoot .btn{flex:1}
+/* painel retrátil à esquerda: fixo no computador, por cima da página em telas menores */
+.pagina{container:pagina/inline-size}
 .lateral{display:none}
+dialog.folha{width:min(340px,100% - 32px);max-width:none;height:100dvh;max-height:100dvh;margin:0 auto 0 0;padding:0;border:0;border-right:2px solid var(--ink);border-radius:var(--canto);background:var(--folha);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.folha[open]{animation:entra .2s ease-out}
+@keyframes entra{from{transform:translateX(-100%)}}
+dialog.folha::backdrop{background:rgb(46 11 54/.6)}
+.fbox{display:flex;flex-direction:column;min-height:100%;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 0 max(20px,env(safe-area-inset-left,0px))}
+.campo{margin-block:24px 12px}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fhead h2{font:900 28px/1 var(--disp);letter-spacing:-.02em}
+.fechar{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:var(--canto);background:none;cursor:pointer}
+fieldset{border:0;margin:24px 0 0;padding:0}
+fieldset:last-of-type{margin-bottom:24px}
+.ffoot{position:sticky;bottom:0;display:flex;gap:8px;margin-top:auto;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--folha);border-top:1px solid var(--line)}
+.ffoot .btn{flex:1}
+
+/* folha: contexto */
+.contexto{background:var(--folha)}
+.contexto-in{display:grid;gap:48px;padding-block:var(--secao)}
+.contexto h2{font:900 clamp(24px,2.4vw,32px)/1.1 var(--disp)}
+.contexto p{margin-top:8px;max-width:64ch}
+.contexto .btn2{margin-top:16px}
+.sugira{margin-top:32px}
+#semana[hidden]+.sugira{margin-top:0}
+details.bloco{border-top:2px solid var(--ink);padding-bottom:16px}
+details.bloco>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;cursor:pointer;list-style:none}
+details.bloco>summary::-webkit-details-marker{display:none}
+details.bloco>summary::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details.bloco[open]>summary::after{transform:translateY(3px) rotate(-135deg)}
+ul.inst-l{list-style:none;margin:16px 0 0;padding:0}
+ul.inst-l li{padding-block:8px;border-top:1px solid var(--line);display:grid}
+ul.inst-l .n{display:inline-flex;align-items:center;min-height:44px;font-weight:600;justify-self:start}
+ul.inst-l .c{color:var(--ink2);font-size:14px;overflow-wrap:anywhere}
+ol.how{margin:8px 0 16px;padding-left:24px;display:grid;gap:8px;max-width:64ch}
 
 /* rodapé */
-.rodape{padding-block:32px 48px;display:grid;gap:4px;box-shadow:0 -1px 0 var(--hair)}
-.rodape h2{font:600 19px/1.3 var(--sans);letter-spacing:-.01875em;margin:0}
-.rodape p{margin:0;max-width:64ch}
-.semana{margin-bottom:16px}
-.semana p{margin-top:6px}
-details.bloco{box-shadow:0 -1px 0 var(--hair)}
-details.bloco>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none}
-details.bloco>summary::-webkit-details-marker{display:none}
-details.bloco>summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-details.bloco[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-details.bloco>:not(summary){margin-bottom:12px}
-ul.inst-l{list-style:none;margin:0;padding:0}
-ul.inst-l li{padding-block:10px;box-shadow:0 1px 0 var(--hair);display:grid;gap:2px}
-ul.inst-l .n{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
-ul.inst-l .s{font-size:15px}
-ul.inst-l .c{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
-.fim{font-size:14px;color:var(--muted);margin-top:20px!important}
+.rodape{background:var(--rio);color:#fff;--foco:#fff;padding-block:56px calc(56px + env(safe-area-inset-bottom,0px))}
+.rodape .nome{font:900 var(--t-secao)/1 var(--disp);letter-spacing:-.02em}
+.rodape p+p{margin-top:8px}
+.rodape .stamp{margin-top:16px}
 
-/* tablet: o selo fica numa coluna própria */
-@media (min-width:37.5em){
-  .topo{padding-block:40px 20px}
-  .it{grid-template-columns:64px minmax(0,1fr);column-gap:16px;padding:18px;grid-template-areas:"selo cab" "selo tags" "selo fatos" "selo acoes" "selo painel"}
-  .it.sem-selo{grid-template-columns:minmax(0,1fr)}
-  .fatos{grid-template-columns:64px minmax(0,1fr)}
-  dialog.folha{margin:auto 0 auto auto;width:min(420px,100%);height:100dvh;max-height:100dvh;border-radius:0}
+@container pagina (min-width:40em){
+  .prazos ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .linha{grid-template-columns:var(--col) minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  .it{--col:60px}
+  .linha>.cab{grid-column:2/-1}
+  .linha>.quando{grid-column:2}
+  .linha>.valor{grid-column:3}
+  .linha>.dia{grid-row:1/span 2}
+  .sem-dia .linha{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sem-dia .linha>.cab{grid-column:1/-1}
+  .sem-dia .linha>.quando{grid-column:1}
+  .sem-dia .linha>.valor{grid-column:2}
+  .painel{padding-left:calc(var(--col) + 32px)}
+  .sem-dia .painel{padding-left:8px}
 }
-/* desktop: filtros numa coluna fixa */
 @media (min-width:64em){
-  html{scroll-padding-top:24px}
-  .barra{display:none}
-  .wrap{max-width:1120px;padding-inline:32px}
-  .pagina{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
-  .lateral{display:block;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:4px}
-  .lateral .fbox{padding:0}
-  .lateral .fechar,.lateral .ffoot{display:none}
-  .lateral .chip{font-size:14px;padding:0 12px}
-  main,.rodape{max-width:760px}
-  .conta{padding-top:0}
+  .lateral-aberta .lateral{display:block;position:fixed;z-index:4;inset:calc(58px + env(safe-area-inset-top,0px)) auto 0 0;width:320px;overflow:auto;overscroll-behavior:contain;background:var(--folha);border-right:2px solid var(--ink)}
+  .lateral-aberta .pagina{margin-left:320px}
+  .lateral .fbox{padding-top:16px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@container pagina (min-width:56em){
+  .ceu-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:end;padding-block:56px}
+  .prazos-in{grid-template-columns:220px minmax(0,1fr);gap:40px;padding-block:48px}
+  .contexto-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+@container pagina (min-width:72em){
+  .mes{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:40px;margin-top:48px}
+  .mes h3{position:sticky;top:60px;align-self:start}
+  .linha{grid-template-columns:var(--col) minmax(0,1fr) 210px 220px}
+  .it{--col:64px}
+  .linha>.cab{grid-column:2}
+  .linha>.quando{grid-column:3}
+  .linha>.valor{grid-column:4}
+  .linha>.dia{grid-row:1}
+  .sem-dia .linha{grid-template-columns:minmax(0,1fr) 210px 220px}
+  .sem-dia .linha>.cab{grid-column:1}
+  .sem-dia .linha>.quando{grid-column:2}
+  .sem-dia .linha>.valor{grid-column:3}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="topo wrap">
-  <h1>Radar Psi POA</h1>
-  <p class="lede">Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes.</p>
-  <p class="stamp" id="stamp">Carregando a lista</p>
-  <p class="canal"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Receba os eventos no canal do WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
-</header>
-
 <div class="barra">
   <div class="wrap barra-in">
-    <button type="button" class="chip chip-f" id="b-filtros" aria-haspopup="dialog" aria-controls="dlg">
+    <button type="button" class="b-filtros" id="b-filtros" aria-expanded="false">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-      Filtros<span class="n" id="b-n" hidden></span>
+      <span class="rot">Busca e filtros</span><span id="b-n" hidden></span>
     </button>
-    <div class="rapidos" role="group" aria-label="Atalhos de filtro">
-      <button type="button" class="chip" data-rapido="gratis" aria-pressed="false">Gratuito</button>
-      <button type="button" class="chip" data-rapido="tipo:evento" aria-pressed="false">Eventos</button>
-      <button type="button" class="chip" data-rapido="tipo:extensao" aria-pressed="false">Extensão</button>
-      <button type="button" class="chip" data-rapido="tipo:grupo" aria-pressed="false">Grupos</button>
-      <button type="button" class="chip" data-rapido="salvos" aria-pressed="false" id="b-salvos">Salvos</button>
+    <div class="abas" role="group" aria-label="Tipo de atividade">
+      <button type="button" class="aba" data-rapido="tipo:todos" aria-pressed="true">Tudo</button>
+      <button type="button" class="aba" data-rapido="tipo:extensao" aria-pressed="false">Extensão</button>
+      <button type="button" class="aba" data-rapido="tipo:grupo" aria-pressed="false">Grupos</button>
+      <button type="button" class="aba" data-rapido="tipo:evento" aria-pressed="false">Eventos</button>
     </div>
   </div>
 </div>
 
-<div class="wrap pagina">
-  <aside class="lateral" id="lateral" aria-label="Filtros"></aside>
-  <div>
-    <p class="conta" id="conta" aria-live="polite"></p>
-    <main id="main"><p class="aviso">Carregando a lista desta semana.</p></main>
-    <footer class="rodape">
-      <section class="semana" id="semana" hidden>
+<aside class="lateral" id="lateral" aria-label="Busca e filtros"></aside>
+
+<div class="pagina">
+<header class="ceu">
+  <div class="wrap ceu-in">
+    <div>
+      <h1>Radar <span>Psi POA</span></h1>
+    </div>
+    <div>
+      <p class="lede">Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes.</p>
+      <p class="stamp" id="stamp">Carregando as oportunidades desta semana</p>
+      <p class="canal"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Receba os eventos no canal do WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
+    </div>
+  </div>
+</header>
+
+<section class="prazos" id="prazos" aria-labelledby="h-prazos" hidden>
+  <div class="wrap prazos-in">
+    <h2 class="t-secao" id="h-prazos">Prazo acabando</h2>
+    <ul id="prazos-l"></ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="conta" id="conta" aria-live="polite"></p>
+  <main id="main"><p class="aviso">Carregando as oportunidades desta semana</p></main>
+</div>
+
+<section class="contexto" aria-label="Sobre a lista">
+  <div class="wrap contexto-in">
+    <div>
+      <section id="semana" hidden>
         <h2>Nesta semana</h2>
         <p id="resumo"></p>
       </section>
+      <section class="sugira">
+        <h2>Sabe de algo que falta aqui?</h2>
+        <p>Mande a sugestão de um curso, grupo ou evento de psicologia em Porto Alegre ou no RS.</p>
+        <a class="btn2" href="https://forms.gle/25LX2Qwo9iocYmBu7" target="_blank" rel="noopener">Sugerir um evento<span class="sr"> (abre em nova aba)</span></a>
+      </section>
+    </div>
+    <div>
       <details class="bloco" id="sem-oferta">
         <summary><h2>Sem oferta aberta agora</h2></summary>
         <p>Instituições conferidas que não têm extensão, grupo ou evento com data. Vale perguntar direto.</p>
@@ -245,18 +323,21 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
           <li>Quando a instituição divulga só no Instagram, vale a legenda do post. Como não há segunda fonte, esses itens aparecem como fonte Instagram.</li>
           <li>Itens encerrados saem da lista.</li>
         </ol>
-        <p style="margin-top:12px">Eventos divulgados só em imagem, sem a data escrita na legenda, podem ficar de fora.</p>
-        <p style="margin-top:8px" id="conferidos"></p>
+        <p>Eventos divulgados só em imagem, sem a data escrita na legenda, podem ficar de fora.</p>
+        <p id="conferidos"></p>
       </details>
-      <section class="sugira">
-        <h2>Sabe de algo que falta aqui?</h2>
-        <p>Mande a sugestão de um curso, grupo ou evento de psicologia em Porto Alegre ou no RS.</p>
-        <p><a class="btn2 sug" href="https://forms.gle/25LX2Qwo9iocYmBu7" target="_blank" rel="noopener">Sugerir um evento<span class="sr"> (abre em nova aba)</span></a></p>
-      </section>
-      <p class="canal-rod"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Siga o canal do Radar no WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
-      <p class="fim">Radar Psi POA. Atualizado às segundas. Confirme com a instituição antes de se inscrever.</p>
-    </footer>
+    </div>
   </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p class="nome">Radar Psi POA</p>
+    <p class="stamp" id="stamp-rod"></p>
+    <p>Atualizado às segundas. Confirme com a instituição antes de se inscrever.</p>
+    <p class="canal"><a href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Siga o canal do Radar no WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
+  </div>
+</footer>
 </div>
 
 <dialog class="folha" id="dlg" aria-labelledby="f-tit"></dialog>
@@ -264,12 +345,14 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
 <template id="t-filtros">
   <div class="fbox" id="fbox">
     <div class="fhead">
-      <h2 id="f-tit">Filtros</h2>
-      <button type="button" class="fechar" id="f-fechar" aria-label="Fechar filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="f-tit">Busca e filtros</h2>
+      <button type="button" class="fechar" id="f-fechar" aria-label="Recolher busca e filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <label class="flab" for="f-busca">Buscar</label>
-    <input type="search" id="f-busca" placeholder="Tema, autor ou instituição" autocomplete="off">
-    <fieldset><legend>Tipo</legend><div class="op" id="f-tipo"></div></fieldset>
+    <div class="campo">
+      <label class="flab" for="f-busca">Buscar</label>
+      <input type="search" id="f-busca" placeholder="Tema, autor ou instituição" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="op"><button type="button" class="chip" data-rapido="salvos" aria-pressed="false" id="b-salvos">Salvos</button></div>
     <fieldset><legend>Formato</legend><div class="op" id="f-formato"></div></fieldset>
     <fieldset><legend>Preço e público</legend><div class="op">
       <label class="chip"><input type="checkbox" id="f-gratis">Gratuito</label>
@@ -290,7 +373,6 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
   const MC=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
   const DL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
   const FORMATOS=["Online","Presencial","Híbrido","EaD"];
-  const TIPOS=[["todos","Tudo"],["evento","Eventos"],["extensao","Extensão"],["grupo","Grupos"]];
   const TIPO={extensao:"Extensão",grupo:"Grupo de estudo",evento:"Evento"};
   const QUANDO=[["todos","Qualquer data",null],["semana","Próximos 7 dias",6],["mes","Próximos 30 dias",30]];
   const SITE="https://radarpsipoa.com.br/";
@@ -309,7 +391,6 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
   const svg=s=>{const t=document.createElement("template");t.innerHTML=s;return t.content.firstChild};
   const IC_SAIR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const IC_SALVAR='<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
-  const IC_ENVIAR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"/></svg>';
 
   let DATA=null,aviso=null;
   const state={tipo:"todos",quando:"todos",abord:new Set(),formato:new Set(),gratis:false,grad:false,q:"",soSalvos:false,salvos:new Set()};
@@ -349,12 +430,6 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     return dt;
   }
   const diasAte=m=>Math.round((dataPrazo(m)-T0)/864e5);
-  function quandoCurto(m){
-    const diff=diasAte(m),dt=dataPrazo(m);
-    if(diff===0)return "hoje";if(diff===1)return "amanhã";
-    if(diff<=6)return DL[dt.getDay()];
-    return pad(dt.getDate())+"/"+pad(dt.getMonth()+1);
-  }
   function prazo(it){
     let best=null;
     for(const campo of ["inscricao","custo"]){
@@ -365,10 +440,6 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
       }
     }
     return best;
-  }
-  function prazoPassou(it){
-    const ms=[...(it.inscricao||"").matchAll(new RegExp(PRAZO_RE.source,"gi"))];
-    return ms.length>0&&ms.every(m=>diasAte(m)<0);
   }
   /* texto com prazos marcados e endereços clicáveis */
   function rico(text){
@@ -395,26 +466,16 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     });
     return f;
   }
-  function selo(s){
+  function dia(s){
     const d=parse(s),diff=ate(s);
-    return el("div",{class:"selo","aria-hidden":"true"},
-      el("span",{class:"cap"},diff===0?"Hoje":diff===1?"Amanhã":MC[d.getMonth()]),
-      el("span",{class:"dd"},pad(d.getDate())),
-      el("span",{class:"ds"},DL[d.getDay()].slice(0,3)));
+    return el("div",{class:"dia","aria-hidden":"true"},
+      el("b",null,pad(d.getDate())),
+      el("span",null,diff===0?"Hoje":diff===1?"Amanhã":DL[d.getDay()].slice(0,3)));
   }
 
-  /* etiquetas de status */
-  const ST={nao_confirmado:["Confirmar na fonte","neutra"],pendente:["Confirmar na fonte","neutra"],link_quebrado:["Link fora do ar","alerta"],instagram:["Fonte: Instagram","neutra"]};
-  function etiquetas(it){
-    const t=[];
-    if(gratis(it))t.push(el("span",{class:"tag gratis"},"Gratuito"));
-    const p=prazo(it);
-    if(p){const lote=/lote\s*$/i.test(it[p.campo].slice(0,p.m.index));t.push(el("span",{class:"tag prazo"},(lote?"Lote atual até ":p.campo==="inscricao"?"Inscrições até ":"Preço vale até ")+quandoCurto(p.m)))}
-    else if(prazoPassou(it))t.push(el("span",{class:"tag alerta"},"Prazo de inscrição passou"));
-    if(it.inicio&&it.inicio<HOJE&&!ead(it))t.push(el("span",{class:"tag neutra"},"Começou em "+curta(it.inicio)));
-    const s=it.status!=="link_quebrado"&&ST[it.status];if(s)t.push(el("span",{class:"tag "+s[1]},s[0]));
-    return t.length?el("div",{class:"tags"},...t):null;
-  }
+  /* situação da checagem, sempre em texto */
+  const ST={verificado:"Conferido",divergente:"Conferido e atualizado",nao_confirmado:"Confirmar na fonte",pendente:"Confirmar na fonte",link_quebrado:"Link fora do ar",instagram:"Fonte: Instagram"};
+  const forma=t=>el("i",{class:"forma "+t,"aria-hidden":"true"});
 
   function zap(it){
     const linhas=[it.titulo+" ("+it.instituicao+")"];
@@ -424,7 +485,7 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     return "https://wa.me/?text="+encodeURIComponent(linhas.join("\n"));
   }
   function botaoSalvar(it){
-    const b=el("button",{type:"button",class:"btn2","aria-pressed":String(state.salvos.has(it.id))},svg(IC_SALVAR),"Salvar");
+    const b=el("button",{type:"button",class:"link-btn","aria-pressed":String(state.salvos.has(it.id))},svg(IC_SALVAR),"Salvar");
     b.addEventListener("click",()=>{
       state.salvos.has(it.id)?state.salvos.delete(it.id):state.salvos.add(it.id);
       guardaSalvos();b.setAttribute("aria-pressed",String(state.salvos.has(it.id)));sincroniza();
@@ -434,41 +495,43 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
   }
   function acao(it){
     if(it.status==="link_quebrado"||!it.link)return el("p",{class:"semlink"},"Link fora do ar. Procure a instituição.");
-    const rot=it.origem==="instagram"?"Ver o post":(vazio(it.inscricao)||/ainda não abert/i.test(it.inscricao)?"Ver página":"Inscrição");
+    const rot=it.origem==="instagram"?"Ver o post":"Abrir página da instituição";
     return el("a",{class:"btn",href:it.link,target:"_blank",rel:"noopener"},rot,el("span",{class:"sr"}," (abre em nova aba)"),svg(IC_SAIR));
   }
 
   function item(it,modo){
-    const ordem=modo==="agenda"?[it.datas,it.horario]:[it.horario,it.datas];
-    const quando=ordem.filter(v=>!vazio(v)).join(". ");
-    const onde=!vazio(it.local)?it.local:(!vazio(it.formato)?it.formato:null);
-    const fatos=el("dl",{class:"fatos"},
-      el("dt",null,"Quando"),el("dd",null,quando||ni()),
-      el("dt",null,"Local"),el("dd",null,onde||ni()),
-      el("dt",null,"Preço"),el("dd",null,vazio(it.custo)?ni():rico(it.custo)),
-      el("dt",null,"Prazo"),el("dd",null,prazoInsc(it)));
-    const extra=el("dl",{class:"fatos"});
-    const add=(k,v)=>{if(v)extra.append(el("dt",null,k),el("dd",null,vazio(v)?ni():rico(v)))};
-    add("Inscrição",it.inscricao);add("Tema",it.tema);add("Abordagem",it.abordagem);add("Público",it.graduacao);
+    const comDia=modo==="agenda",umDia=comDia&&it.fim===it.inicio;
+    const quando=[vazio(it.horario)?null:it.horario,umDia||vazio(it.datas)?null:it.datas].filter(Boolean);
+    const comecou=it.inicio&&it.inicio<HOJE&&!ead(it)?"Começou em "+curta(it.inicio):null;
+    const semPrazo=!/até\s+\d/i.test(it.inscricao||"");
+    const fatos=el("dl",{class:"fatos"});
+    const add=(k,v)=>{if(v)fatos.append(el("dt",null,k),el("dd",null,vazio(v)?ni():rico(v)))};
+    if(umDia)add("Datas",it.datas);add("Local",it.local);add("Inscrição",it.inscricao);add("Tema",it.tema);add("Abordagem",it.abordagem);add("Público",it.graduacao);
     const conf=(it.status==="verificado"||it.status==="divergente")&&it.verificado_em?"Conferido no site da instituição em "+curta(it.verificado_em)+".":null;
     const pid="p-"+it.id;
     const painel=el("div",{class:"painel",id:pid,hidden:""},
-      extra.childNodes.length?extra:null,
+      fatos,
       it.nota?el("p",{class:"nota"},it.nota):null,conf?el("p",{class:"nota"},conf):null,
-      el("div",{class:"acoes"},el("a",{class:"btn2",href:zap(it),target:"_blank",rel:"noopener"},svg(IC_ENVIAR),"Mandar no WhatsApp")));
-    const bMais=el("button",{type:"button",class:"btn2 abre","aria-expanded":"false","aria-controls":pid},"Mais");
-    bMais.addEventListener("click",()=>{const o=painel.hidden;painel.hidden=!o;bMais.setAttribute("aria-expanded",String(o))});
-    const kick=[TIPO[it.tipo]||"Extensão",vazio(it.formato)?null:it.formato].filter(Boolean).join(" · ");
-    const comSelo=modo==="agenda";
-    const quandoSr=comSelo?(()=>{const [r,w]=rotulo(it.inicio);return el("span",{class:"sr"},". "+r+", "+w)})():null;
-    return el("li",null,el("article",{class:"it"+(comSelo?"":" sem-selo"),id:it.id,"aria-labelledby":"t-"+it.id},
-      comSelo?selo(it.inicio):null,
-      el("div",{class:"cab"},
-        el("p",{class:"kicker"},kick,quandoSr),
-        el("h4",{class:"tit",id:"t-"+it.id},it.titulo),
-        el("p",{class:"org"},it.instituicao)),
-      etiquetas(it),fatos,
-      el("div",{class:"acoes"},acao(it),botaoSalvar(it),bMais),
+      el("div",{class:"acoes"},acao(it),el("a",{class:"btn2",href:zap(it),target:"_blank",rel:"noopener"},"Mandar no WhatsApp",el("span",{class:"sr"}," (abre em nova aba)")),botaoSalvar(it)));
+    const abre=el("button",{type:"button",class:"abre","aria-expanded":"false","aria-controls":pid},it.titulo);
+    abre.addEventListener("click",()=>{const o=painel.hidden;painel.hidden=!o;abre.setAttribute("aria-expanded",String(o))});
+    const quandoSr=comDia?el("p",{class:"sr"},rotulo(it.inicio).join(", ")):null;
+    return el("li",null,el("article",{class:"it"+(comDia?"":" sem-dia"),id:it.id,"aria-labelledby":"t-"+it.id},
+      el("div",{class:"linha"},
+        comDia?dia(it.inicio):null,
+        el("div",{class:"cab"},
+          quandoSr,
+          el("h4",{class:"tit",id:"t-"+it.id},abre),
+          el("p",{class:"org"},it.instituicao),
+          el("p",{class:"meta"},el("span",null,forma(it.tipo),TIPO[it.tipo]||"Extensão"),ST[it.status]?el("span",null,ST[it.status]):null)),
+        el("div",{class:"quando"},
+          quando.length?el("p",null,quando[0]):el("p",{class:"ni"},"Horário não informado"),
+          quando[1]?el("small",null,quando[1]):null,
+          comecou?el("small",null,comecou):null,
+          el("small",null,vazio(it.formato)?"Formato não informado":it.formato)),
+        el("div",{class:"valor"},
+          vazio(it.custo)?el("p",{class:"ni"},"Preço não informado"):el("p",null,rico(it.custo.replace(/R\$ /g,"R$\u00a0"))),
+          el("small",null,semPrazo?"Prazo não informado":"Inscrição ",semPrazo?null:prazoInsc(it)))),
       painel));
   }
 
@@ -479,39 +542,39 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     if(diff===1)return ["Amanhã",DL[d.getDay()]+", "+dm];
     return [dm,DL[d.getDay()]];
   }
-  const nomeMes=s=>{const d=parse(s);const m=MES[d.getMonth()];return m.charAt(0).toUpperCase()+m.slice(1)+" de "+d.getFullYear()};
+  const nomeMes=s=>{const d=parse(s);const m=MES[d.getMonth()];return [m.charAt(0).toUpperCase()+m.slice(1),el("span",null,String(d.getFullYear()))]};
   const porInst=(a,b)=>a.instituicao.localeCompare(b.instituicao,"pt")||a.titulo.localeCompare(b.titulo,"pt");
 
   function agenda(its){
-    const sec=el("section",{class:"sec","aria-labelledby":"h-agenda"},el("h2",{id:"h-agenda"},"Próximas datas"));
+    const sec=el("section",{class:"sec","aria-labelledby":"h-agenda"},el("h2",{id:"h-agenda",class:"t-secao"},"Próximas datas"));
     if(!its.length){sec.append(el("p",{class:"aviso"},nFiltros()||state.soSalvos?"Nenhuma atividade com data marcada com esses filtros.":"Nenhuma atividade com data marcada agora. Veja os grupos e cursos contínuos abaixo."));return sec}
     its.sort((a,b)=>a.inicio.localeCompare(b.inicio)||porInst(a,b));
-    if(its[0].inicio>mais(HOJE,6)){const [r,w]=rotulo(its[0].inicio);sec.append(el("p",{class:"aviso"},"Nada marcado para os próximos 7 dias. A próxima data é ",el("mark",null,r+", "+w),"."))}
+    if(its[0].inicio>mais(HOJE,6)){const [r,w]=rotulo(its[0].inicio);sec.append(el("p",{class:"aviso"},"Nada marcado para os próximos 7 dias. A próxima data é ",el("b",null,r+", "+w),"."))}
     let mes="",lista=null;
     for(const it of its){
       const m=it.inicio.slice(0,7);
-      if(m!==mes){mes=m;lista=el("ol",{class:"itens"});sec.append(el("h3",{class:"mes"},nomeMes(it.inicio)),lista)}
+      if(m!==mes){mes=m;lista=el("ol",{class:"itens"});sec.append(el("div",{class:"mes"},el("h3",null,...nomeMes(it.inicio)),lista))}
       lista.append(item(it,"agenda"));
     }
     return sec;
   }
   function continuos(cont,eadIts){
     if(!cont.length&&!eadIts.length)return null;
-    const sec=el("section",{class:"sec","aria-labelledby":"h-cont"},el("h2",{id:"h-cont"},"Sem data única"),el("p",{class:"sub"},"Grupos contínuos, cursos já começados e cursos gravados."));
-    const bloco=(id,t,sub,its)=>{if(!its.length)return;sec.append(el("h3",{class:"grupo-h",id},t+" ("+its.length+")",el("span",null,sub)),el("ol",{class:"itens"},...its.sort(porInst).map(i=>item(i,"cont"))))};
-    bloco("h-and","Em andamento ou entrada contínua","Pergunte à instituição se dá para entrar agora.",cont);
-    bloco("h-ead","EaD, no seu ritmo","Aulas gravadas, sem dia fixo.",eadIts);
+    const sec=el("section",{class:"sec","aria-labelledby":"h-cont"},el("h2",{id:"h-cont",class:"t-secao"},"Sem data única"),el("p",{class:"sub"},"Grupos contínuos, cursos já começados e cursos gravados."));
+    const bloco=(id,t,sub,its)=>{if(!its.length)return;sec.append(el("div",{class:"mes"},el("h3",{id},t,el("span",null,sub)),el("ol",{class:"itens"},...its.sort(porInst).map(i=>item(i,"cont")))))};
+    bloco("h-and","Em andamento","Já começou ou tem entrada contínua. Pergunte à instituição se dá para entrar agora.",cont);
+    bloco("h-ead","EaD","No seu ritmo. Aulas gravadas, sem dia fixo.",eadIts);
     return sec;
   }
   function vazioBox(){
     if(state.soSalvos&&!nFiltros()){
-      const b=el("button",{type:"button",class:"btn"},"Ver todas as atividades");
+      const b=el("button",{type:"button",class:"btn2"},"Ver todas as atividades");
       b.addEventListener("click",()=>{state.soSalvos=false;render()});
       return el("div",{class:"vazio"},el("p",{class:"t"},state.salvos.size?"Seus itens salvos já terminaram.":"Você ainda não salvou nada."),el("p",null,"Toque em Salvar num item para guardá-lo aqui."),b);
     }
-    const b=el("button",{type:"button",class:"btn"},"Limpar filtros");
+    const b=el("button",{type:"button",class:"btn2"},"Limpar filtros");
     b.addEventListener("click",limpar);
-    return el("div",{class:"vazio"},el("p",{class:"t"},"Nada com esses filtros."),el("p",null,"Tire um filtro ou busque outro termo."),b);
+    return el("div",{class:"vazio"},el("p",{class:"t"},"Nada com esses filtros."),el("p",null,"Tire um filtro para ver mais."),b);
   }
 
   function render(){
@@ -539,7 +602,7 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
   /* controles: o estado manda, os controles refletem */
   function sincroniza(){
     const n=nFiltros(),bn=$("b-n");bn.hidden=!n;bn.textContent=n;
-    $("b-filtros").setAttribute("aria-label",n?"Filtros, "+n+" ativos":"Filtros");
+    $("b-filtros").setAttribute("aria-label",n?"Busca e filtros, "+n+" ativos":"Busca e filtros");
     document.querySelectorAll("[data-rapido]").forEach(b=>{
       const [k,v]=b.dataset.rapido.split(":");
       const on=k==="tipo"?state.tipo===v:k==="formato"?state.formato.has(v):k==="gratis"?state.gratis:state.soSalvos;
@@ -547,7 +610,6 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     });
     const ns=[...state.salvos].filter(id=>DATA&&DATA.itens.some(i=>i.id===id&&ativo(i))).length;
     $("b-salvos").textContent=ns?"Salvos ("+ns+")":"Salvos";
-    document.querySelectorAll("#f-tipo input").forEach(i=>i.checked=i.value===state.tipo);
     document.querySelectorAll("#f-quando input").forEach(i=>i.checked=i.value===state.quando);
     document.querySelectorAll("#f-formato input").forEach(i=>i.checked=state.formato.has(i.value));
     document.querySelectorAll("#f-abord input").forEach(i=>i.checked=state.abord.has(i.value));
@@ -560,20 +622,32 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
       box.append(el("label",{class:"chip"},inp,t));
     }
   }
+  const mq=matchMedia("(min-width:64em)");
+  /* painel retrátil: começa sempre recolhido */
+  let aberta=false;
+  function painelLateral(){
+    document.body.classList.toggle("lateral-aberta",aberta);
+    $("b-filtros").setAttribute("aria-expanded",String(mq.matches?aberta:$("dlg").open));
+  }
+  function alterna(v){
+    aberta=v;
+    painelLateral();
+  }
+  painelLateral();
+  const suave=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+  const vaiLista=()=>$("conta").scrollIntoView({block:"start",behavior:suave()});
   function montaFiltros(){
     const fbox=$("t-filtros").content.cloneNode(true);
     $("dlg").append(fbox);
     const abords=[...new Set(DATA.itens.map(i=>i.abordagem).filter(Boolean))].sort((a,b)=>a==="Outras abordagens"?1:b==="Outras abordagens"?-1:a.localeCompare(b,"pt"));
     [...state.abord].forEach(a=>{if(!abords.includes(a))state.abord.delete(a)});
-    opcoes($("f-tipo"),"radio","tipo",TIPOS);
     opcoes($("f-formato"),"checkbox","formato",FORMATOS.map(f=>[f,f]));
     opcoes($("f-quando"),"radio","quando",QUANDO.map(q=>[q[0],q[1]]));
     opcoes($("f-abord"),"checkbox","abord",abords.map(a=>[a,a]));
     const box=$("fbox");
     box.addEventListener("change",e=>{
       const i=e.target;if(i.tagName!=="INPUT")return;
-      if(i.name==="tipo")state.tipo=i.value;
-      else if(i.name==="quando")state.quando=i.value;
+      if(i.name==="quando")state.quando=i.value;
       else if(i.name==="formato")i.checked?state.formato.add(i.value):state.formato.delete(i.value);
       else if(i.name==="abord")i.checked?state.abord.add(i.value):state.abord.delete(i.value);
       else if(i.id==="f-gratis")state.gratis=i.checked;
@@ -581,31 +655,48 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
       render();
     });
     $("f-busca").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render()});
+    $("f-busca").addEventListener("keydown",e=>{if(e.key==="Enter"){e.target.blur();$("dlg").close();vaiLista()}});
     $("f-limpar").addEventListener("click",limpar);
-    $("f-ver").addEventListener("click",()=>$("dlg").close());
-    $("f-fechar").addEventListener("click",()=>$("dlg").close());
+    $("f-ver").addEventListener("click",()=>{$("dlg").close();vaiLista()});
+    $("f-fechar").addEventListener("click",()=>{if(mq.matches){alterna(false);$("b-filtros").focus()}else $("dlg").close()});
     const dlg=$("dlg");
     dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-    $("b-filtros").addEventListener("click",()=>{dlg.showModal();$("f-busca").blur();dlg.querySelector(".fechar").focus()});
+    $("b-filtros").addEventListener("click",()=>{
+      if(mq.matches){alterna(!aberta);if(aberta)$("f-busca").focus();return}
+      dlg.showModal();painelLateral();dlg.querySelector(".fechar").focus();
+    });
+    dlg.addEventListener("close",painelLateral);
     document.querySelectorAll("[data-rapido]").forEach(b=>b.addEventListener("click",()=>{
       const [k,v]=b.dataset.rapido.split(":");
-      if(k==="tipo")state.tipo=state.tipo===v?"todos":v;
+      if(k==="tipo")state.tipo=v;
       else if(k==="formato")state.formato.has(v)?state.formato.delete(v):state.formato.add(v);
       else if(k==="gratis")state.gratis=!state.gratis;
       else state.soSalvos=!state.soSalvos;
       render();
+      if(k==="tipo")vaiLista();
     }));
-    /* no desktop os filtros ficam numa coluna fixa; no celular, numa folha */
-    const mq=matchMedia("(min-width:1024px)");
-    const posiciona=()=>{if(mq.matches){if(dlg.open)dlg.close();$("lateral").append(box)}else dlg.append(box)};
+    /* no computador o conteúdo fica no painel fixo; em telas menores, na gaveta */
+    const posiciona=()=>{if(mq.matches){if(dlg.open)dlg.close();$("lateral").append(box)}else dlg.append(box);painelLateral()};
     mq.addEventListener("change",posiciona);posiciona();
   }
 
   function topo(){
-    $("stamp").textContent="Atualizado em "+br(DATA.atualizado_em)+".";
+    $("stamp").textContent=$("stamp-rod").textContent="Atualizado em "+br(DATA.atualizado_em)+".";
     if(DATA.resumo){$("resumo").textContent=DATA.resumo;$("semana").hidden=false}
     const ver=DATA.itens.filter(i=>i.status==="verificado"||i.status==="divergente").length;
     $("conferidos").textContent=ver+" de "+DATA.itens.length+" itens conferidos na fonte nesta atualização."+(DATA.proxima_atualizacao?" Próxima atualização em "+curta(DATA.proxima_atualizacao)+".":"");
+  }
+  function prazos(){
+    const ps=DATA.itens.filter(ativo).map(it=>({it,p:prazo(it)})).filter(x=>x.p).sort((a,b)=>a.p.diff-b.p.diff).slice(0,4);
+    $("prazos").hidden=!ps.length;
+    $("prazos-l").replaceChildren(...ps.map(({it,p})=>{
+      const lote=/lote\s*$/i.test(it[p.campo].slice(0,p.m.index));
+      const oque=lote?"Lote atual":p.campo==="inscricao"?"Inscrição":"Preço atual";
+      return el("li",null,
+        el("p",{class:"falta"},p.diff===0?"Acaba hoje":p.diff===1?"Falta 1 dia":"Faltam "+p.diff+" dias"),
+        el("a",{href:"#"+it.id},it.titulo),
+        el("p",{class:"det"},it.instituicao+". "+oque+" até "+curta(iso(dataPrazo(p.m)))+"."));
+    }));
   }
   function inst(){
     const lista=DATA.instituicoes||[];
@@ -627,12 +718,14 @@ ol.how{margin:0;padding-left:20px;display:grid;gap:8px;max-width:64ch}
     if(!document.getElementById(id)){limpar()}
     const a=document.getElementById(id);if(!a)return;
     const bm=a.querySelector(".abre");if(bm&&bm.getAttribute("aria-expanded")!=="true")bm.click();
+    document.querySelectorAll(".it.alvo").forEach(x=>x.classList.remove("alvo"));a.classList.add("alvo");
     a.scrollIntoView({block:"start"});
   }
 
   fetch("dados.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-    DATA=d;topo();montaFiltros();render();inst();abrir();addEventListener("hashchange",abrir);
+    DATA=d;topo();prazos();montaFiltros();render();inst();abrir();addEventListener("hashchange",abrir);
   }).catch(()=>{
+    document.body.classList.remove("lateral-aberta");$("b-filtros").hidden=true;
     $("main").replaceChildren(el("p",{class:"aviso"},"A lista não carregou. Recarregue a página em alguns minutos."));
     $("stamp").textContent="";
   });
