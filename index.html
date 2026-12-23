@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -24,7 +24,6 @@
 <meta property="og:image:alt" content="Radar Psi POA. Extensões, grupos de estudo e eventos de psicologia em Porto Alegre e no RS.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{if(localStorage.getItem("radar-tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@900&display=swap">
@@ -342,7 +341,7 @@ ol.how{margin:8px 0 16px;padding-left:24px;display:grid;gap:8px;max-width:64ch}
       <p class="lede">Cursos de extensão, grupos de estudo e eventos de psicologia em Porto Alegre e no RS, abertos a estudantes.</p>
       <p class="linha-ceu"><span id="stamp">Carregando</span> <a class="canal" href="https://whatsapp.com/channel/0029VbEc96H6BIEgyUbWGU2d" target="_blank" rel="noopener">Canal no WhatsApp<span class="sr"> (abre em nova aba)</span></a></p>
     </div>
-    <button type="button" class="tema" id="tema" aria-label="Usar tema escuro">
+    <button type="button" class="tema" id="tema" aria-label="Usar tema claro">
       <svg class="lua" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>
       <svg class="sol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5"/></svg>
     </button>
@@ -934,13 +933,12 @@ ol.how{margin:8px 0 16px;padding-left:24px;display:grid;gap:8px;max-width:64ch}
     a.scrollIntoView({block:"start"});b.focus({preventScroll:true});
   }
 
-  /* tema: claro por padrão, com a escolha salva */
+  /* tema: começa sempre no escuro; a troca vale até recarregar */
   const raiz=document.documentElement;
   const rotuloTema=()=>$("tema").setAttribute("aria-label",raiz.dataset.theme==="dark"?"Usar tema claro":"Usar tema escuro");
   rotuloTema();
   $("tema").addEventListener("click",()=>{
     raiz.dataset.theme=raiz.dataset.theme==="dark"?"light":"dark";rotuloTema();
-    try{localStorage.setItem("radar-tema",raiz.dataset.theme)}catch(e){}
   });
 
   fetch("dados.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{

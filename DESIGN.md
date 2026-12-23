@@ -2,7 +2,7 @@
 
 > Cartaz de rua colado em papel quente, em faixas chapadas de azul-escuro e amarelo.
 
-**Temas:** claro (padrão) e escuro (opcional, com a escolha salva)
+**Temas:** escuro (a página começa sempre nele) e claro (pelo botão do topo)
 **Referência:** gramática visual do Transform (Refero Styles), adaptada. Do Transform vêm as faixas chapadas, os cantos retos e os títulos pesados. As cores, o painel lateral e a lista são do Radar.
 
 ## 1. Para que serve a página
@@ -161,7 +161,7 @@ Ordem: data, título, instituição, dia e horário, formato, preço para estuda
 
 ## 9. Tokens em CSS
 
-Os valores ficam no `:root` do `index.html` e são os da seção 3. O tema muda por `light-dark()` e pelo atributo `data-theme` no `<html>`. A escolha fica em `localStorage`, na chave `radar-tema`.
+Os valores ficam no `:root` do `index.html` e são os da seção 3. O tema muda por `light-dark()` e pelo atributo `data-theme` no `<html>`. A página começa sempre em `dark`. A troca pelo botão vale até recarregar.
 
 ## 10. Como editar a página
 
@@ -170,7 +170,7 @@ Instruções para quem for editar o `index.html`, pessoa ou Claude Code:
 1. Mude só CSS e a marcação necessária. Mantenha as regras de dados do script e o formato do `dados.json`.
 2. Use os tokens da seção 9. Não crie cor fora deles.
 3. Canto reto em tudo, menos nos chips e nas marcas redondas de tipo.
-4. Mantenha os `id` dos elementos e as chaves `radar-filtros`, `radar-salvos` e `radar-tema`. O script e os links compartilhados dependem deles.
+4. Mantenha os `id` dos elementos e as chaves `radar-filtros` e `radar-salvos`. O script e os links compartilhados dependem deles.
 5. A página se adapta à largura que sobra ao lado do painel (`@container pagina`), não à da janela.
 6. A imagem `compartilhar.png` (1200x630) e os favicons seguem a cor Céu. Se ela mudar, refaça os três.
 7. Confira em 360px, 390px, 768px, 1024px e 1440px, nos dois temas, com o painel aberto e fechado, com um item aberto e com a faixa de prazo visível.
